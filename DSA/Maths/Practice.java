@@ -112,13 +112,14 @@ public class Practice {
 
     // Q10 :  Count of Prime Numbers till N
     public static void isPrime3(int num) {
+        if(num < 2) return;
         boolean[] sieve = new boolean[num + 1];
         Arrays.fill(sieve, true);
 
         sieve[0] = false;
         sieve[1] = false;
 
-        for(int i = 2; i < Math.sqrt(num); i++) {
+        for(int i = 2; i <= Math.sqrt(num); i++) {
             if(sieve[i]) {
                 for(int j = i*i; j <= num; j = j + i) {
                     sieve[j] = false;
